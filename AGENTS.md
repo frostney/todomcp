@@ -47,3 +47,18 @@ bunx tsc --noEmit
 - Local todo data must stay on the local machine unless an explicit export or sync feature is implemented.
 - Do not write secrets or private task content into logs, docs, examples, or test snapshots.
 - Agent-facing output should support automation: stable text for humans, JSON for tools where commands return structured data.
+
+<!-- known-good-route:agents:begin -->
+
+## Agent skills
+
+Generated from the `metadata.agents-role` and `metadata.agents-text` of the skills installed in `.agents/skills`. Edit outside the `known-good-route:agents` markers only.
+
+Delivery (defaults, no `ORCHESTRATION.md`): entry points that develop, review, test or publish a change continue through `/deliver` to the `merged` endpoint. A defaulted setting gives way to a default stated in the person's standing global agent instructions.
+
+- Start with `/create-issue`: File a project-aligned GitHub issue from a short description.
+- Start with `/create-pr`: Publish the current change as a pull request and bring it to ready for review.
+- Start with `/implement`: Develop an issue or idea until its requirements are verified.
+- Start with `/update-pr`: Push new changes to an existing pull request and refresh its metadata.
+
+<!-- known-good-route:agents:end -->
