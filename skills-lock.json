@@ -49,12 +49,6 @@
       "skillPath": "project-structure/SKILL.md",
       "computedHash": "93e683bf987fa15c67057d4bdbb0380c8624385cc7f455e44bd819cfc85a704e"
     },
-    "software-engineering-excellence": {
-      "source": "frostney/known-good-route",
-      "sourceType": "github",
-      "skillPath": "software-engineering-excellence/SKILL.md",
-      "computedHash": "e6acbc5075d17a9c6c5bf023ccf29ee7a43cf5ee77072b763986e146276e93c8"
-    },
     "update-pr": {
       "source": "frostney/known-good-route",
       "sourceType": "github",
