@@ -58,8 +58,10 @@ Markdown, link checks, duplication checks, drift checks, and Fallow.
 `.github/workflows/update-project-skills.yml` refreshes the vendored Agent Skills each Monday
 through known-good-route's reusable workflow, which runs the pinned skills CLI on Node. It opens or
 updates one draft pull request on `automation/update-agent-skills`, returns it to draft when it adds
-a commit, opens one issue when a refresh is blocked, and never merges. A draft pull request opened
-with the workflow's token has its runs held until someone approves them in the merge box.
+a commit, opens one issue when a refresh is blocked, and never merges. It publishes as the skills
+GitHub App (the `SKILLS_APP_ID` variable and `SKILLS_APP_PRIVATE_KEY` secret), so the pull
+request's runs start on their own; with the workflow's own token GitHub would hold them until
+someone approved them in the merge box.
 
 ## Documentation Checks
 
