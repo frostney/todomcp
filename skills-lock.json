@@ -5,7 +5,7 @@
       "source": "frostney/known-good-route",
       "sourceType": "github",
       "skillPath": "address-feedback/SKILL.md",
-      "computedHash": "1fc7428ca11979f4fbd1101245e582fbce2de9772586426c4858df10807bbd0d"
+      "computedHash": "69ddf07b848aae7330c5ad37fba866ed00bd2792995300b5975d75aac3fa04d5"
     },
     "bleeding-edge": {
       "source": "frostney/known-good-route",
@@ -23,19 +23,19 @@
       "source": "frostney/known-good-route",
       "sourceType": "github",
       "skillPath": "create-pr/SKILL.md",
-      "computedHash": "936fcc1e281a2404e73158eac93afb1a6ff9a22dbd493eb2f483bedef80df091"
+      "computedHash": "f644ef8269733f841e35a657515eecadf2b83e737c3d080e422d1feb2e89b2c4"
     },
     "delivery-wait": {
       "source": "frostney/known-good-route",
       "sourceType": "github",
       "skillPath": "delivery-wait/SKILL.md",
-      "computedHash": "32fb78971ba54eb39dff97a7816781144a2444df72b6efa0f3e4f4898f35f1f4"
+      "computedHash": "68fdbf0585c25dcd1e7b1a01db5ad9e40b391c8ba75a3db69de49b196c2ac193"
     },
     "git-workflow": {
       "source": "frostney/known-good-route",
       "sourceType": "github",
       "skillPath": "git-workflow/SKILL.md",
-      "computedHash": "5e6052ea4759dd4ac847deb055fe4da22852a4927aa8f8b7cdd898cad97ac84e"
+      "computedHash": "bf6a9a083b8223b033c536b9965829bc383fc89c4b346b3e42f81b779561df83"
     },
     "implement": {
       "source": "frostney/known-good-route",
