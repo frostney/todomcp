@@ -34,13 +34,15 @@ written.
   `set -euo pipefail; s=$(mktemp -d); trap 'rm -rf "$s"' EXIT`, then copy the user's database
   read-only, `sqlite3 -readonly "<db>" ".backup '$s/src.db'"` with `$HOME` rather than `~`, and
   `test -s "$s/src.db"`. `<db>` is the platform file in [README.md](README.md#data-location), or the
-  legacy `todorepl` one only when that is absent. Open the copy once with the base revision
-  (`list --data "$s/src.db"`), so its schema is current, then copy `src.db` to a fresh file for each
+  legacy `todorepl` one only when that is absent. Open the copy once with the base revision (the
+  pull request's base branch before the merge, the merge commit's first parent after it), as
+  `list --data "$s/src.db"`, so its schema is current, then copy `src.db` to a fresh file for each
   run. Every command carries `--data <that file>`; without it, todomcp opens the user's own file.
   Every checkout the verifier runs from gets `bun install --frozen-lockfile` first.
-- **No real data:** with no database on the machine, or one with no todo, seed `src.db` with a few
-  `add` commands. That is sample data, not real data, so the handoff says the verifier ran on seeded
-  data.
+- **No real data:** with no database on the machine, skip the copy and its `test -s`, and seed
+  `src.db` with a few `add` commands, the first of which creates it; with one that has no todo, seed
+  the copy the same way. That is sample data, not real data, so the handoff says the verifier ran on
+  seeded data.
 - **Run:** the changed commands with `bun run todomcp -- <command> --data <copy>`. A read-only
   command runs once with and once without `--json` where `--json` changes the output; a
   state-changing one does the same, each run on its own fresh copy. A REPL change pipes the same
@@ -48,8 +50,8 @@ written.
   `--file`), ending with `exit`. A change to the package binary also runs it as installed, as
   [tooling](docs/tooling.md#commands) shows.
 - **No intended behaviour change** (a refactor, a dependency): `list --json`, `show <id> --json` for
-  an id from that list, and `export`, run from the change and from a worktree of the base revision
-  (the merge commit's first parent, after the merge), each on its own fresh copy of `src.db`. Their
+  an id from that list, and `export`, run from the change and from a worktree of the base revision,
+  each on its own fresh copy of `src.db`. Their
   output matches.
 - **MCP:** once the server exists, a client session against a fresh copy: `tools/list`, then a call
   to each tool the change touches, with what it returned.
