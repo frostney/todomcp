@@ -5,7 +5,7 @@
 - The implemented behavior satisfies the issue or confirmed mini-spec.
 - Tests and docs change with the behavior.
 - `bun run check` is green.
-- For a change in its scope, the live verifier has run before handoff and, for a `merged` delivery, on the merge commit.
+- For a change in its scope, the live verifier has passed before handoff and, for a `merged` delivery, on the merge commit.
 - Handoff names what was validated and any residual risk.
 
 ## Done Checklist
@@ -29,25 +29,30 @@ written.
 - **Scope:** a change is in scope when it changes any path under `src/` other than `*.test.ts` and
   `*-test-harness.ts`, or `package.json` or `bun.lock`: what the commands, the REPL, the storage and
   the package binary are built from. Any other change (documentation, skills, workflows, tests
-  alone) has no live verifier: for it, `merged` ends at the merge `/deliver` confirms on `main`.
+  alone) has no live verifier. Its `merged` delivery ends once the merge is confirmed on `main`.
 - **Setup, one script per verification** (separate shell calls do not share the scratch path):
-  `s=$(mktemp -d); trap 'rm -rf "$s"' EXIT`, then copy the user's database read-only with
-  `sqlite3 -readonly <db> ".backup '$s/todos.db'"`: the platform file in
-  [README.md](README.md#data-location), or the legacy `todorepl` one only when that is absent. With no
-  database on the machine, seed a fresh `"$s/todos.db"` with a few `add` commands first. Every
-  command carries `--data "$s/todos.db"`; without it, todomcp opens the user's own file.
-- **Run:** the changed commands with `bun run todomcp -- <command> --data "$s/todos.db"`. A
-  read-only command runs with and without `--json` where `--json` changes the output; a
-  state-changing one runs once per mode, each on a fresh copy. A REPL change pipes the same commands
-  into `bun run todomcp`, one per line, each with `--data "$s/todos.db"`, ending with `exit`. A
-  change to the package binary also runs it as installed: `bun install <checkout>` in a scratch
-  project, then `./node_modules/.bin/todomcp --help`.
+  `set -euo pipefail; s=$(mktemp -d); trap 'rm -rf "$s"' EXIT`, then copy the user's database
+  read-only, `sqlite3 -readonly "<db>" ".backup '$s/src.db'"` with `$HOME` rather than `~`, and
+  `test -s "$s/src.db"`. `<db>` is the platform file in [README.md](README.md#data-location), or the
+  legacy `todorepl` one only when that is absent. Open the copy once with the base revision
+  (`list --data "$s/src.db"`), so its schema is current, then copy `src.db` to a fresh file for each
+  run. Every command carries `--data <that file>`; without it, todomcp opens the user's own file.
+  Every checkout the verifier runs from gets `bun install --frozen-lockfile` first.
+- **No real data:** with no database on the machine, or one with no todo, seed `src.db` with a few
+  `add` commands. That is sample data, not real data, so the handoff says the verifier ran on seeded
+  data.
+- **Run:** the changed commands with `bun run todomcp -- <command> --data <copy>`. A read-only
+  command runs once with and once without `--json` where `--json` changes the output; a
+  state-changing one does the same, each run on its own fresh copy. A REPL change pipes the same
+  commands into `bun run todomcp`, one per line, each with `--data <copy>` (and `import` with
+  `--file`), ending with `exit`. A change to the package binary also runs it as installed, as
+  [tooling](docs/tooling.md#commands) shows.
 - **No intended behaviour change** (a refactor, a dependency): `list --json`, `show <id> --json` for
   an id from that list, and `export`, run from the change and from a worktree of the base revision
-  (after `bun install --frozen-lockfile`), each against its own fresh copy, since opening a file can
-  move its schema forward. Their output matches.
-- **MCP:** once the server exists, a client session against the same copy: `tools/list`, then a
-  call to each tool the change touches, with what it returned.
+  (the merge commit's first parent, after the merge), each on its own fresh copy of `src.db`. Their
+  output matches.
+- **MCP:** once the server exists, a client session against a fresh copy: `tools/list`, then a call
+  to each tool the change touches, with what it returned.
 - **Pass:** each subcommand exits with the code the changed behaviour gives (0 unless the change is
   to a failure path), and its output shows the changed behaviour. A piped REPL always exits 0, so it
   is judged on its output alone. The handoff, the delivery report and the public pull request quote

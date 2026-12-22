@@ -24,8 +24,8 @@ Before handing off, run:
 bun run check
 ```
 
-A change in its scope also passes the Definition of Done's
-[live verifier](DEFINITION_OF_DONE.md#live-verifier).
+A change in the live verifier's scope also passes it before handoff
+([Definition of Done](DEFINITION_OF_DONE.md#live-verifier)).
 
 ## Commit Style
 

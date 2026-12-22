@@ -150,7 +150,6 @@ fi
 ## Contribution
 
 Install with Bun and run `bun run check` before handoff. The same check gate runs in GitHub Actions.
-See also the [live verifier](DEFINITION_OF_DONE.md#live-verifier).
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## References
