@@ -24,6 +24,9 @@ Before handing off, run:
 bun run check
 ```
 
+A change in the live verifier's scope also passes it before handoff
+([Definition of Done](DEFINITION_OF_DONE.md#live-verifier)).
+
 ## Commit Style
 
 Use conventional commit prefixes such as `feat`, `fix`, `docs`, `test`, `build`, `ci`, `chore`,
