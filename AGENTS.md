@@ -17,6 +17,9 @@ bun install
 bun run check
 ```
 
+A change in its scope also passes the Definition of Done's
+[live verifier](DEFINITION_OF_DONE.md#live-verifier) before handoff.
+
 Useful focused commands:
 
 ```sh
