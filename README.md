@@ -149,9 +149,9 @@ fi
 
 ## Contribution
 
-Install with Bun and run `bun run check` before handoff. The same check gate runs in GitHub Actions. The
-[Definition of Done](DEFINITION_OF_DONE.md#live-verifier) also asks for a live run of the changed commands on a
-copy of real data.
+Install with Bun and run `bun run check` before handoff. The same check gate runs in GitHub Actions.
+Changes to shipped code also pass the Definition of Done's
+[live verifier](DEFINITION_OF_DONE.md#live-verifier), the changed commands on a copy of real data.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## References
